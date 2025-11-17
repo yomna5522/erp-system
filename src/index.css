@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes zoom-in-95 {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-in {
+    animation: fade-in 0.2s ease-in-out;
+  }
+
+  .slide-in-from-right-5 {
+    animation: slide-in-from-right 0.3s ease-out;
+  }
+
+  .zoom-in-95 {
+    animation: zoom-in-95 0.2s ease-out;
+  }
+
+  .duration-300 {
+    animation-duration: 300ms;
+  }
+
+  .duration-200 {
+    animation-duration: 200ms;
+  }
+
+  /* Custom Scrollbar Styles - Thin and Elegant */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 2px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(75, 85, 99, 0.4);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.6);
+  }
+
+  /* Apply custom scrollbar to all scrollable elements */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgba(75, 85, 99, 0.4) transparent;
+  }
+
+  /* RTL Support - Only for body content, not header/sidebar */
+  main[dir="rtl"] {
+    direction: rtl;
+  }
+
+  main[dir="rtl"] .text-left {
+    text-align: right;
+  }
+
+  main[dir="rtl"] .text-right {
+    text-align: left;
+  }
+
+  main[dir="rtl"] .ml-auto {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  main[dir="rtl"] .mr-auto {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  main[dir="rtl"] .pl-10 {
+    padding-left: 0;
+    padding-right: 2.5rem;
+  }
+
+  main[dir="rtl"] .pr-10 {
+    padding-right: 0;
+    padding-left: 2.5rem;
+  }
+
+  main[dir="rtl"] .left-3 {
+    left: auto;
+    right: 0.75rem;
+  }
+
+  main[dir="rtl"] .right-3 {
+    right: auto;
+    left: 0.75rem;
+  }
+
+  /* Search icon positioning for RTL */
+  main[dir="rtl"] .absolute.left-3 {
+    left: auto;
+    right: 0.75rem;
+  }
+
+  main[dir="rtl"] input[type="text"].pl-10 {
+    padding-left: 1rem;
+    padding-right: 2.5rem;
+  }
+
+  main[dir="rtl"] .left-0 {
+    left: auto;
+    right: 0;
+  }
+
+  main[dir="rtl"] .right-0 {
+    right: auto;
+    left: 0;
+  }
+
+  main[dir="rtl"] .border-l {
+    border-left: none;
+    border-right: 1px solid;
+  }
+
+  main[dir="rtl"] .border-r {
+    border-right: none;
+    border-left: 1px solid;
+  }
+
+  main[dir="rtl"] .rounded-l {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+  }
+
+  main[dir="rtl"] .rounded-r {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+  }
+
+  /* Flex direction for RTL */
+  main[dir="rtl"] .flex-row {
+    flex-direction: row-reverse;
+  }
+
+  /* Grid and spacing adjustments */
+  main[dir="rtl"] .space-x-2 > * + * {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  main[dir="rtl"] .space-x-3 > * + * {
+    margin-left: 0;
+    margin-right: 0.75rem;
+  }
+
+  main[dir="rtl"] .space-x-4 > * + * {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  main[dir="rtl"] .space-x-6 > * + * {
+    margin-left: 0;
+    margin-right: 1.5rem;
+  }
+
+  /* Gap adjustments */
+  main[dir="rtl"] .gap-2 {
+    gap: 0.5rem;
+  }
+
+  main[dir="rtl"] .gap-3 {
+    gap: 0.75rem;
+  }
+
+  main[dir="rtl"] .gap-4 {
+    gap: 1rem;
+  }
+
+  /* Margin adjustments */
+  main[dir="rtl"] .ml-2 {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  main[dir="rtl"] .ml-3 {
+    margin-left: 0;
+    margin-right: 0.75rem;
+  }
+
+  main[dir="rtl"] .ml-4 {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  main[dir="rtl"] .ml-6 {
+    margin-left: 0;
+    margin-right: 1.5rem;
+  }
+
+  main[dir="rtl"] .mr-2 {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  main[dir="rtl"] .mr-3 {
+    margin-right: 0;
+    margin-left: 0.75rem;
+  }
+
+  main[dir="rtl"] .mr-4 {
+    margin-right: 0;
+    margin-left: 1rem;
+  }
+
+  main[dir="rtl"] .mr-6 {
+    margin-right: 0;
+    margin-left: 1.5rem;
+  }
+
+  /* Padding adjustments */
+  main[dir="rtl"] .pl-2 {
+    padding-left: 0;
+    padding-right: 0.5rem;
+  }
+
+  main[dir="rtl"] .pl-3 {
+    padding-left: 0;
+    padding-right: 0.75rem;
+  }
+
+  main[dir="rtl"] .pl-4 {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+
+  main[dir="rtl"] .pl-6 {
+    padding-left: 0;
+    padding-right: 1.5rem;
+  }
+
+  main[dir="rtl"] .pr-2 {
+    padding-right: 0;
+    padding-left: 0.5rem;
+  }
+
+  main[dir="rtl"] .pr-3 {
+    padding-right: 0;
+    padding-left: 0.75rem;
+  }
+
+  main[dir="rtl"] .pr-4 {
+    padding-right: 0;
+    padding-left: 1rem;
+  }
+
+  main[dir="rtl"] .pr-6 {
+    padding-right: 0;
+    padding-left: 1.5rem;
+  }
+
+  /* Justify content */
+  main[dir="rtl"] .justify-start {
+    justify-content: flex-end;
+  }
+
+  main[dir="rtl"] .justify-end {
+    justify-content: flex-start;
+  }
+
+  /* Items alignment */
+  main[dir="rtl"] .items-start {
+    align-items: flex-end;
+  }
+
+  main[dir="rtl"] .items-end {
+    align-items: flex-start;
+  }
+}
